@@ -11,29 +11,44 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
-  async function login_admin(e) {
-    e.preventDefault();
+ 
+async function login_admin(e) {
+  e.preventDefault();
 
-    try {
-      // Call Spring Boot backend to authenticate with MySQL database
-      const response = await axios.post('http://localhost:8080/api/users/login', {
-        email: username, // Can pass email or username
+  try {
+    const response = await axios.post(
+      'http://localhost:8080/api/users/login',
+      {
+        email: username.trim(),
         password: password
-      });
+      }
+    );
 
-      const loggedUser = response.data;
-      localStorage.setItem("userId", loggedUser.id);
-      localStorage.setItem("username", loggedUser.username || loggedUser.email);
-      localStorage.setItem("loggedInUser", JSON.stringify(loggedUser));
+    const loggedUser = response.data;
 
-      toast.success("Login successful");
-      navigate('/');
-    } catch (error) {
-      console.error("Login error:", error);
-      const msg = error.response?.data || "Invalid credentials!";
-      toast.error(typeof msg === "string" ? msg : "Login failed!");
-    }
+    localStorage.setItem("userId", loggedUser.id);
+    localStorage.setItem(
+      "username",
+      loggedUser.username || loggedUser.email
+    );
+    localStorage.setItem("loggedInUser", JSON.stringify(loggedUser));
+
+    toast.success("Login successful");
+    navigate('/');
+
+  } catch (error) {
+    console.error("Login error:", error);
+    console.log("Status:", error.response?.status);
+    console.log("Backend response:", error.response?.data);
+
+    toast.error(
+      error.response?.data?.message ||
+      error.response?.data ||
+      "Login failed. Check your credentials or backend."
+    );
   }
+}
+
 
   function login_google() {
     // TODO: hook up real Google OAuth (e.g. @react-oauth/google or Firebase Auth)

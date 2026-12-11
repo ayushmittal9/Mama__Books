@@ -1,169 +1,231 @@
-import React from 'react';
+
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './Addproduct.css';
 
+const API_URL = "http://localhost:8080/api/products";
+
 function AddProduct() {
-    // Get logged-in user's ID from localStorage
-  const userId = localStorage.getItem('userId'); // e.g. "878d"
-  const navigate = useNavigate();
-  const [product, setProduct] = React.useState({
-    product_name: "",
-    category: "",
-    brand: "",
-    price: "",
-    product_image: "",
-    description: "",
-    stock: "",
-  });
+    const navigate = useNavigate();
 
+    const [product, setProduct] = useState({
+        product_name: "",
+        category: "",
+        brand: "",
+        price: "",
+        product_image: "",
+        description: "",
+        stock: ""
+    });
 
-  const categories = [
-    "Writing Instruments",
-    "Notebooks & Paper",
-    "Art Supplies",
-    "Office Essentials",
-    "School Stationery",
-    "Files & Folders",
-    "Adhesives & Tape",
-    "Craft Materials",
-    "Organizers",
-    "Bags & Backpacks",
-    "Lunch Boxes",
-    "Bottles & Flasks",
-    "Sports Gear",
-    "Miscellaneous",
-    "craft and papers"
-  ];
+    const [loading, setLoading] = useState(false);
 
-  function handleChange(event) {
-    const { name, value } = event.target;
-    setProduct((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  }
+    const categories = [
+        "Writing Instruments",
+        "Notebooks & Paper",
+        "Art Supplies",
+        "Office Essentials",
+        "School Stationery",
+        "Files & Folders",
+        "Adhesives & Tape",
+        "Craft Materials",
+        "Organizers",
+        "Bags & Backpacks",
+        "Lunch Boxes",
+        "Bottles & Flasks",
+        "Sports Gear",
+        "Miscellaneous",
+        "craft and papers"
+    ];
 
-   async function handleSubmit(event) {
-    event.preventDefault();
+    function handleChange(event) {
+        const { name, value } = event.target;
 
-    const currentUserId = userId || (localStorage.getItem('loggedInUser') ? JSON.parse(localStorage.getItem('loggedInUser')).id : 'guest');
-
-    // create a random product id
-    const productId = Math.random().toString(36).substring(2, 6);
-
-    const newProduct = {
-      id: productId,
-      userId: currentUserId, // associate with logged-in user or guest
-      ...product,
-    };
-
-    // Save to local storage for immediate persistence across all users in AllProduct view
-    try {
-      const storedCustomProducts = JSON.parse(localStorage.getItem('custom_products')) || [];
-      storedCustomProducts.push(newProduct);
-      localStorage.setItem('custom_products', JSON.stringify(storedCustomProducts));
-    } catch (err) {
-      console.error("Error saving to local storage:", err);
+        setProduct(prev => ({
+            ...prev,
+            [name]: value
+        }));
     }
 
-    try {
-      await axios.post("http://localhost:1004/products", newProduct);
-    } catch (error) {
-      console.warn("Backend API not reachable or failed, product saved locally:", error);
+    async function handleSubmit(event) {
+        event.preventDefault();
+
+        const loggedUser = JSON.parse(
+            localStorage.getItem("loggedInUser") || "null"
+        );
+
+        const userId =
+            localStorage.getItem("userId") ||
+            loggedUser?.id ||
+            loggedUser?.userId;
+
+        if (!userId) {
+            alert("Please login first!");
+            navigate('/login');
+            return;
+        }
+
+        const newProduct = {
+            userId: String(userId),
+            product_name: product.product_name.trim(),
+            category: product.category,
+            brand: product.brand.trim(),
+            price: Number(product.price),
+            product_image: product.product_image.trim(),
+            description: product.description.trim(),
+            stock: Number(product.stock)
+        };
+
+        try {
+            setLoading(true);
+
+            const response = await axios.post(
+                API_URL,
+                newProduct
+            );
+
+            console.log("Product saved:", response.data);
+
+            alert("Product added successfully!");
+
+            navigate('/');
+
+        } catch (error) {
+            console.error("Product save failed:", error);
+
+            console.error(
+                "Backend error:",
+                error.response?.data
+            );
+
+            alert(
+                "Product could not be added: " +
+                JSON.stringify(
+                    error.response?.data || error.message
+                )
+            );
+
+        } finally {
+            setLoading(false);
+        }
     }
 
-    alert("Product added successfully!");
-    navigate('/');
-  }
+    return (
+        <div className="add-product">
 
-  return (
-    <div className="add-product">
-      <div>Add Stationery Product</div>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="product-name">Product Name</label>
-        <input
-          type="text"
-          id="product-name"
-          name="product_name"
-          placeholder="Enter product name (e.g., Stainless Steel Water Bottle)"
-          value={product.product_name}
-          onChange={handleChange}
-          required
-        />
+            <div>Add Stationery Product</div>
 
-        <label htmlFor="category">Category</label>
-        <select
-          id="category"
-          name="category"
-          value={product.category}
-          onChange={handleChange}
-          required
-        >
-          <option value="">Select a Category</option>
-          {categories.map((cat, index) => (
-            <option key={index} value={cat}>{cat}</option>
-          ))}
-        </select>
+            <form onSubmit={handleSubmit}>
 
-        <label htmlFor="brand">Brand</label>
-        <input
-          type="text"
-          id="brand"
-          name="brand"
-          placeholder="Enter brand name (e.g., Classmate, Cello)"
-          value={product.brand}
-          onChange={handleChange}
-          required
-        />
+                <label htmlFor="product-name">
+                    Product Name
+                </label>
 
-        <label htmlFor="price">Price (₹)</label>
-        <input
-          type="number"
-          id="price"
-          name="price"
-          placeholder="Enter price"
-          value={product.price}
-          onChange={handleChange}
-          required
-        />
+                <input
+                    type="text"
+                    id="product-name"
+                    name="product_name"
+                    value={product.product_name}
+                    onChange={handleChange}
+                    required
+                />
 
-        <label htmlFor="product-image">Product Image URL</label>
-        <input
-          type="text"
-          id="product-image"
-          name="product_image"
-          placeholder="Enter image URL"
-          value={product.product_image}
-          onChange={handleChange}
-          required
-        />
-        <label htmlFor="description">Description</label>
-        <textarea
-          id="description"
-          name="description"
-          placeholder="Enter product description"
-          value={product.description}
-          onChange={handleChange}
-          rows="3"
-          required
-        ></textarea>
+                <label htmlFor="category">
+                    Category
+                </label>
 
-        <label htmlFor="stock">Stock Quantity</label>
-        <input
-          type="number"
-          id="stock"
-          name="stock"
-          placeholder="Enter stock quantity"
-          value={product.stock}
-          onChange={handleChange}
-          required
-        />
+                <select
+                    id="category"
+                    name="category"
+                    value={product.category}
+                    onChange={handleChange}
+                    required
+                >
+                    <option value="">Select a Category</option>
 
-        <button type="submit">Add Stationery Item</button>
-      </form>
-    </div>
-  );
+                    {categories.map((cat, index) => (
+                        <option key={index} value={cat}>
+                            {cat}
+                        </option>
+                    ))}
+                </select>
+
+                <label htmlFor="brand">
+                    Brand
+                </label>
+
+                <input
+                    type="text"
+                    id="brand"
+                    name="brand"
+                    value={product.brand}
+                    onChange={handleChange}
+                    required
+                />
+
+                <label htmlFor="price">
+                    Price (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    min="0"
+                    step="0.01"
+                    value={product.price}
+                    onChange={handleChange}
+                    required
+                />
+
+                <label htmlFor="product-image">
+                    Product Image URL
+                </label>
+
+                <input
+                    type="text"
+                    id="product-image"
+                    name="product_image"
+                    value={product.product_image}
+                    onChange={handleChange}
+                    required
+                />
+
+                <label htmlFor="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    value={product.description}
+                    onChange={handleChange}
+                    rows="3"
+                    required
+                />
+
+                <label htmlFor="stock">
+                    Stock Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="stock"
+                    name="stock"
+                    min="0"
+                    value={product.stock}
+                    onChange={handleChange}
+                    required
+                />
+
+                <button type="submit" disabled={loading}>
+                    {loading ? "Adding..." : "Add Stationery Item"}
+                </button>
+
+            </form>
+        </div>
+    );
 }
 
 export default AddProduct;
