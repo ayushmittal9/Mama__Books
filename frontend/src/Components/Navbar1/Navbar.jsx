@@ -19,6 +19,8 @@ function Navbar() {
 
   function handleLogout() {
     localStorage.removeItem("loggedInUser");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("username");
     setUser(null);
     navigate("/");
   }

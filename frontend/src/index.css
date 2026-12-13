@@ -18,6 +18,7 @@ body.dark {
   --card-border: #374151;
   background-color: #121827 !important;
   color: #f3f4f6 !important;
+  color-scheme: dark;
 }
 
 body {
@@ -104,4 +105,404 @@ html.dark .profile-dropdown-menu a:hover,
 html.dark .user-info-header span,
 [data-theme="dark"] .user-info-header span {
   color: #f8fafc !important;
+}
+
+html.dark .navbar3,
+[data-theme="dark"] .navbar3 {
+  color: #f8fafc;
+}
+
+html.dark .dropdown-button:not(:last-child),
+html.dark .dropdown-menu,
+html.dark .nested-menu,
+[data-theme="dark"] .dropdown-button:not(:last-child),
+[data-theme="dark"] .dropdown-menu,
+[data-theme="dark"] .nested-menu {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .category a,
+html.dark .category .nested-button,
+[data-theme="dark"] .category a,
+[data-theme="dark"] .category .nested-button {
+  color: #e2e8f0 !important;
+}
+
+html.dark .category a:hover,
+html.dark .category .nested-button:hover,
+[data-theme="dark"] .category a:hover,
+[data-theme="dark"] .category .nested-button:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+html.dark .orders-container,
+html.dark .beg-container,
+html.dark .Viewproduct,
+[data-theme="dark"] .orders-container,
+[data-theme="dark"] .beg-container,
+[data-theme="dark"] .Viewproduct {
+  background-color: #111827 !important;
+  color: #f3f4f6;
+}
+
+html.dark .orders-title,
+html.dark .beg-title,
+html.dark .empty-orders h2,
+html.dark .no-orders h3,
+html.dark .empty-beg h2,
+html.dark .empty-beg h3,
+html.dark .Viewproduct .desc h1,
+html.dark .Viewproduct .desc h2,
+html.dark .Viewproduct .desc h3,
+html.dark .Viewproduct .desc h4,
+[data-theme="dark"] .orders-title,
+[data-theme="dark"] .beg-title,
+[data-theme="dark"] .empty-orders h2,
+[data-theme="dark"] .no-orders h3,
+[data-theme="dark"] .empty-beg h2,
+[data-theme="dark"] .empty-beg h3,
+[data-theme="dark"] .Viewproduct .desc h1,
+[data-theme="dark"] .Viewproduct .desc h2,
+[data-theme="dark"] .Viewproduct .desc h3,
+[data-theme="dark"] .Viewproduct .desc h4 {
+  color: #f8fafc !important;
+}
+
+html.dark .empty-orders,
+html.dark .no-orders,
+html.dark .empty-beg,
+html.dark .order-card,
+html.dark .beg-item-card,
+html.dark .beg-summary-card,
+html.dark .Viewproduct .thumbnail,
+html.dark .Viewproduct .desc,
+[data-theme="dark"] .empty-orders,
+[data-theme="dark"] .no-orders,
+[data-theme="dark"] .empty-beg,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .beg-item-card,
+[data-theme="dark"] .beg-summary-card,
+[data-theme="dark"] .Viewproduct .thumbnail,
+[data-theme="dark"] .Viewproduct .desc {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #e5e7eb !important;
+}
+
+html.dark .order-header,
+html.dark .beg-summary-card,
+html.dark .qty-value,
+html.dark .item-meta,
+html.dark .item-mrp-saving,
+html.dark .header-label,
+[data-theme="dark"] .order-header,
+[data-theme="dark"] .qty-value,
+[data-theme="dark"] .item-meta,
+[data-theme="dark"] .item-mrp-saving,
+[data-theme="dark"] .header-label {
+  background-color: #273449 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .header-value,
+html.dark .order-status h3,
+html.dark .item-quantity,
+html.dark .summary-row,
+html.dark .Viewproduct .desc h2,
+html.dark .Viewproduct .desc h3,
+html.dark .Viewproduct .desc h4,
+[data-theme="dark"] .header-value,
+[data-theme="dark"] .order-status h3,
+[data-theme="dark"] .item-quantity,
+[data-theme="dark"] .summary-row,
+[data-theme="dark"] .Viewproduct .desc h2,
+[data-theme="dark"] .Viewproduct .desc h3,
+[data-theme="dark"] .Viewproduct .desc h4 {
+  color: #e5e7eb !important;
+}
+
+html.dark .order-status,
+html.dark .order-item-row,
+html.dark .beg-title,
+html.dark .orders-title,
+html.dark .price-section,
+[data-theme="dark"] .order-status,
+[data-theme="dark"] .order-item-row,
+[data-theme="dark"] .beg-title,
+[data-theme="dark"] .orders-title,
+[data-theme="dark"] .price-section {
+  border-color: #374151 !important;
+}
+
+html.dark .Viewproduct .badge-tag,
+[data-theme="dark"] .Viewproduct .badge-tag {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark .Viewproduct .seller-tag,
+[data-theme="dark"] .Viewproduct .seller-tag {
+  background-color: #1e3a5f !important;
+  color: #bfdbfe !important;
+}
+
+html.dark .Viewuser .desc,
+[data-theme="dark"] .Viewuser .desc {
+  background-color: #1f2937 !important;
+}
+
+html.dark .Viewuser .desc h1,
+html.dark .Viewuser .desc h2,
+html.dark .Viewuser .desc h3,
+html.dark .Viewuser .desc h4,
+[data-theme="dark"] .Viewuser .desc h1,
+[data-theme="dark"] .Viewuser .desc h2,
+[data-theme="dark"] .Viewuser .desc h3,
+[data-theme="dark"] .Viewuser .desc h4 {
+  color: #f3f4f6 !important;
+}
+
+html.dark .add-product,
+html.dark .signup-container,
+html.dark .login-page,
+html.dark .contact-page,
+html.dark .about-page,
+html.dark .terms-page,
+html.dark .privacy-policy,
+html.dark .cookie-page,
+[data-theme="dark"] .add-product,
+[data-theme="dark"] .signup-container,
+[data-theme="dark"] .login-page,
+[data-theme="dark"] .contact-page,
+[data-theme="dark"] .about-page,
+[data-theme="dark"] .terms-page,
+[data-theme="dark"] .privacy-policy,
+[data-theme="dark"] .cookie-page {
+  background-color: #111827 !important;
+  color: #e5e7eb !important;
+}
+
+html.dark .add-product > div,
+html.dark .add-product label,
+html.dark .login-title,
+html.dark .login-subtitle,
+html.dark .input-group label,
+html.dark .remember-me,
+html.dark .signup-left h2,
+html.dark .signup-container label,
+html.dark .subtitle,
+html.dark .login-text,
+html.dark .about-hero h1,
+html.dark .about-card h3,
+html.dark .narrative-section h2,
+html.dark .contact-info-section h2,
+html.dark .terms-container,
+html.dark .terms-container h1,
+html.dark .terms-container h2,
+html.dark .privacy-container,
+html.dark .privacy-container h1,
+html.dark .privacy-container h2,
+html.dark .privacy-container h3,
+html.dark .cookie-container,
+html.dark .cookie-container h1,
+html.dark .cookie-container h2,
+html.dark .cookie-container h3,
+[data-theme="dark"] .add-product > div,
+[data-theme="dark"] .add-product label,
+[data-theme="dark"] .login-title,
+[data-theme="dark"] .login-subtitle,
+[data-theme="dark"] .input-group label,
+[data-theme="dark"] .remember-me,
+[data-theme="dark"] .signup-left h2,
+[data-theme="dark"] .signup-container label,
+[data-theme="dark"] .subtitle,
+[data-theme="dark"] .login-text,
+[data-theme="dark"] .about-hero h1,
+[data-theme="dark"] .about-card h3,
+[data-theme="dark"] .narrative-section h2,
+[data-theme="dark"] .contact-info-section h2,
+[data-theme="dark"] .terms-container,
+[data-theme="dark"] .terms-container h1,
+[data-theme="dark"] .terms-container h2,
+[data-theme="dark"] .privacy-container,
+[data-theme="dark"] .privacy-container h1,
+[data-theme="dark"] .privacy-container h2,
+[data-theme="dark"] .privacy-container h3,
+[data-theme="dark"] .cookie-container,
+[data-theme="dark"] .cookie-container h1,
+[data-theme="dark"] .cookie-container h2,
+[data-theme="dark"] .cookie-container h3 {
+  color: #f3f4f6 !important;
+}
+
+html.dark .add-product form,
+html.dark .signup-card,
+html.dark .signup-left,
+html.dark .signup-right,
+html.dark .login-form-panel,
+html.dark .contact-card,
+html.dark .about-card,
+html.dark .narrative-section,
+html.dark .contact-info-section,
+html.dark .terms-contact-box,
+html.dark .contact-box,
+html.dark .cookie-contact-box,
+[data-theme="dark"] .add-product form,
+[data-theme="dark"] .signup-card,
+[data-theme="dark"] .signup-left,
+[data-theme="dark"] .signup-right,
+[data-theme="dark"] .login-form-panel,
+[data-theme="dark"] .contact-card,
+[data-theme="dark"] .about-card,
+[data-theme="dark"] .narrative-section,
+[data-theme="dark"] .contact-info-section,
+[data-theme="dark"] .terms-contact-box,
+[data-theme="dark"] .contact-box,
+[data-theme="dark"] .cookie-contact-box {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #e5e7eb !important;
+}
+
+html.dark .about-subtitle,
+html.dark .about-card p,
+html.dark .narrative-section p,
+html.dark .about-contact-box p,
+html.dark .terms-container .last-updated,
+html.dark .privacy-container .last-updated,
+html.dark .cookie-container .last-updated,
+html.dark .terms-container p,
+html.dark .terms-container li,
+html.dark .privacy-container p,
+html.dark .privacy-container li,
+html.dark .cookie-container p,
+html.dark .cookie-container li,
+[data-theme="dark"] .about-subtitle,
+[data-theme="dark"] .about-card p,
+[data-theme="dark"] .narrative-section p,
+[data-theme="dark"] .about-contact-box p,
+[data-theme="dark"] .terms-container .last-updated,
+[data-theme="dark"] .privacy-container .last-updated,
+[data-theme="dark"] .cookie-container .last-updated,
+[data-theme="dark"] .terms-container p,
+[data-theme="dark"] .terms-container li,
+[data-theme="dark"] .privacy-container p,
+[data-theme="dark"] .privacy-container li,
+[data-theme="dark"] .cookie-container p,
+[data-theme="dark"] .cookie-container li {
+  color: #cbd5e1 !important;
+}
+
+html.dark .about-contact-box,
+html.dark .terms-container h2,
+html.dark .privacy-container h2,
+html.dark .cookie-container h2,
+[data-theme="dark"] .about-contact-box,
+[data-theme="dark"] .terms-container h2,
+[data-theme="dark"] .privacy-container h2,
+[data-theme="dark"] .cookie-container h2 {
+  background-color: #273449 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .add-product input,
+html.dark .add-product select,
+html.dark .add-product textarea,
+html.dark .signup-container input,
+html.dark .login-page .input,
+html.dark .contact-form input,
+html.dark .contact-form textarea,
+html.dark .contact-form select,
+[data-theme="dark"] .add-product input,
+[data-theme="dark"] .add-product select,
+[data-theme="dark"] .add-product textarea,
+[data-theme="dark"] .signup-container input,
+[data-theme="dark"] .login-page .input,
+[data-theme="dark"] .contact-form input,
+[data-theme="dark"] .contact-form textarea,
+[data-theme="dark"] .contact-form select {
+  background-color: #111827 !important;
+  border-color: #475569 !important;
+  color: #f3f4f6 !important;
+}
+
+html.dark .add-product input::placeholder,
+html.dark .signup-container input::placeholder,
+html.dark .login-page .input::placeholder,
+html.dark .contact-form input::placeholder,
+html.dark .contact-form textarea::placeholder,
+[data-theme="dark"] .add-product input::placeholder,
+[data-theme="dark"] .signup-container input::placeholder,
+[data-theme="dark"] .login-page .input::placeholder,
+[data-theme="dark"] .contact-form input::placeholder,
+[data-theme="dark"] .contact-form textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.dark .contact-form-section,
+html.dark .form-header h2,
+[data-theme="dark"] .contact-form-section {
+  background-color: #1f2937 !important;
+  color: #f3f4f6 !important;
+}
+
+html.dark .contact-form-section h2,
+html.dark .contact-form-section label,
+html.dark .contact-form-section p,
+html.dark .form-subtitle,
+[data-theme="dark"] .contact-form-section h2,
+[data-theme="dark"] .contact-form-section label,
+[data-theme="dark"] .contact-form-section p,
+[data-theme="dark"] .form-subtitle {
+  color: #e5e7eb !important;
+}
+
+html.dark .login-page .social-btn,
+[data-theme="dark"] .login-page .social-btn {
+  background-color: #273449 !important;
+  border-color: #475569 !important;
+  color: #f3f4f6 !important;
+}
+
+html.dark .login-page .social-btn:hover,
+[data-theme="dark"] .login-page .social-btn:hover {
+  background-color: #334155 !important;
+}
+
+html.dark .login-page .forgot-link,
+html.dark .signup-text a,
+html.dark .login-text span,
+[data-theme="dark"] .login-page .forgot-link,
+[data-theme="dark"] .signup-text a,
+[data-theme="dark"] .login-text span {
+  color: #93c5fd !important;
+}
+
+html.dark .item-price,
+html.dark .item-price-main,
+html.dark .total-row,
+[data-theme="dark"] .item-price,
+[data-theme="dark"] .item-price-main,
+[data-theme="dark"] .total-row {
+  color: #fca5a5 !important;
+}
+
+html.dark .status-badge,
+html.dark .beg-item-stock,
+[data-theme="dark"] .status-badge,
+[data-theme="dark"] .beg-item-stock {
+  color: #4ade80 !important;
+}
+
+html.dark .Viewproduct .desc span,
+[data-theme="dark"] .Viewproduct .desc span {
+  color: #fca5a5 !important;
+}
+
+html.dark .about-page .narrative-section h2,
+[data-theme="dark"] .about-page .narrative-section h2 {
+  background-color: transparent !important;
 }

@@ -1,6 +1,6 @@
 
 import React from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate, useLocation, useParams } from 'react-router-dom'
 import "./Profile.css"
 import AllProduct from '../../Components/AllProduct/AllProduct';
 
@@ -8,14 +8,31 @@ function Profile() {
 
  const location = useLocation();
   const navigate = useNavigate();
-  const user = location.state;
+  const { id: routeUserId } = useParams();
+  let storedUser = null;
+
+  try {
+    storedUser = JSON.parse(
+      localStorage.getItem("loggedInUser") || "null"
+    );
+  } catch {
+    storedUser = null;
+  }
+
+  const user = location.state
+    ? { ...location.state, id: routeUserId || location.state.id }
+    : storedUser
+      ? { ...storedUser, id: storedUser.id || storedUser.userId || routeUserId }
+      : null;
 
   if (!user) {
-    navigate('/Dashboard');
+    navigate('/');
     return null;
   }
 const handleLogout = () => {
     localStorage.removeItem('loggedInUser');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('username');
     navigate('/');
   };
 

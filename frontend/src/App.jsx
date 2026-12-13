@@ -14,6 +14,7 @@ import TermsOfUse from './Pages/TermsOfUse/TermsOfUse';
 import PrivacyPolicy from './Pages/PrivacyPolicy/PrivacyPolicy';
 import CookiePolicy from './Pages/CookiePolicy/CookiePolicy';
 import AboutUs from './Pages/AboutUs/AboutUs';
+import Theme from './Components/Theme/Theme';
 
 function App() {
 
@@ -37,6 +38,7 @@ function App() {
         <Route path='/about-us' element={<AboutUs />} />
         <Route path='/about' element={<AboutUs />} />
       </Routes>
+      <Theme />
     </BrowserRouter>
   )
 }

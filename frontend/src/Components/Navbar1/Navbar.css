@@ -155,6 +155,39 @@
   color: #1a202c !important;
 }
 
+html.dark .navbar1-wrapper .profile-dropdown-menu,
+[data-theme="dark"] .navbar1-wrapper .profile-dropdown-menu {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .navbar1-wrapper .profile-dropdown-menu li a,
+[data-theme="dark"] .navbar1-wrapper .profile-dropdown-menu li a {
+  color: #f1f5f9 !important;
+}
+
+html.dark .navbar1-wrapper .profile-dropdown-menu li a:hover,
+[data-theme="dark"] .navbar1-wrapper .profile-dropdown-menu li a:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+html.dark .navbar1-wrapper .profile-dropdown-menu .user-info-header,
+[data-theme="dark"] .navbar1-wrapper .profile-dropdown-menu .user-info-header {
+  border-color: #475569 !important;
+}
+
+html.dark .navbar1-wrapper .profile-dropdown-menu .user-info-header span,
+[data-theme="dark"] .navbar1-wrapper .profile-dropdown-menu .user-info-header span {
+  color: #f8fafc !important;
+}
+
+html.dark .navbar1-wrapper .profile-dropdown-menu li:last-child a,
+[data-theme="dark"] .navbar1-wrapper .profile-dropdown-menu li:last-child a {
+  color: #fca5a5 !important;
+}
+
 /* Responsive for mobile */
 @media (max-width: 768px) {
   .navbar1-wrapper .navbar1 {

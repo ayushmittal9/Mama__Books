@@ -107,6 +107,7 @@ function Signup() {
         "loggedInUser",
         JSON.stringify(res.data)
       );
+      localStorage.setItem("userId", res.data.id);
 
       toast.success("Signup successful! Data saved to MySQL.");
 

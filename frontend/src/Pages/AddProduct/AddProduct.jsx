@@ -1,13 +1,33 @@
 
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import './Addproduct.css';
 
 const API_URL = "http://localhost:8080/api/products";
 
+function formatProductImageUrl(imageUrl) {
+    try {
+        const url = new URL(imageUrl);
+
+        if (url.hostname !== "images.unsplash.com") {
+            return imageUrl;
+        }
+
+        url.searchParams.set("w", "500");
+        url.searchParams.set("auto", "format");
+        url.searchParams.set("fit", "crop");
+        url.searchParams.set("q", "60");
+
+        return url.toString();
+    } catch {
+        return imageUrl;
+    }
+}
+
 function AddProduct() {
     const navigate = useNavigate();
+    const { id: routeUserId } = useParams();
 
     const [product, setProduct] = useState({
         product_name: "",
@@ -56,9 +76,10 @@ function AddProduct() {
         );
 
         const userId =
-            localStorage.getItem("userId") ||
+            routeUserId ||
             loggedUser?.id ||
-            loggedUser?.userId;
+            loggedUser?.userId ||
+            localStorage.getItem("userId");
 
         if (!userId) {
             alert("Please login first!");
@@ -72,7 +93,7 @@ function AddProduct() {
             category: product.category,
             brand: product.brand.trim(),
             price: Number(product.price),
-            product_image: product.product_image.trim(),
+            product_image: formatProductImageUrl(product.product_image.trim()),
             description: product.description.trim(),
             stock: Number(product.stock)
         };
@@ -89,7 +110,7 @@ function AddProduct() {
 
             alert("Product added successfully!");
 
-            navigate('/');
+            navigate(`/profile/${userId}`, { state: loggedUser || { id: userId } });
 
         } catch (error) {
             console.error("Product save failed:", error);

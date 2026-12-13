@@ -6,7 +6,6 @@ import CardSection from './Components/Card/CardSection'
 import AllProduct from './Components/AllProduct/AllProduct'
 import Integrations from './Components/Integrations/Integrations'
 import Footer from './Components/Footer/Footer'
-import Theme from './Components/Theme/Theme'
 import Card2 from './Components/Card2/Card2'
 
 function MainPage() {
@@ -20,7 +19,6 @@ function MainPage() {
       <Integrations />
       <Card2 />
       <Footer />
-      <Theme />
     </>
   )
 }
