@@ -41,7 +41,11 @@ function Navbar() {
         </div>
         <ul className="nav-links">
           {user === null ? (
-            <>
+            <> 
+             <li>
+               <Link to="/supplier">Become a Supplier</Link>
+             </li>
+             <li className="nav-divider"></li>
               <li>
                 <Link to="/login">Login</Link>
               </li>

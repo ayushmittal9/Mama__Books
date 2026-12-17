@@ -44,6 +44,15 @@
   padding: 8px;
 }
 
+.nav-divider {
+  width: 1px;
+  height: 25px;
+  background-color: #cecece;
+  margin: 0 12px;
+  list-style: none;
+  pointer-events: none;
+}
+
 .navbar1-wrapper .nav-links li a {
   color: white;
   text-decoration: none;
