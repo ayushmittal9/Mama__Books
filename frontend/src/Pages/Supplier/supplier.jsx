@@ -1,170 +1,291 @@
+
 import React, { useState } from "react";
+import axios from "axios";
+
 import Navbar from "../../Components/Navbar1/Navbar";
 import Footer from "../../Components/Footer/Footer";
 import "./supplier.css";
 
-const steps = [
-  ["01", "Create your account", "Register with your mobile number and basic business information."],
-  ["02", "List your products", "Add book and stationery details, pricing, stock, and clear images."],
-  ["03", "Receive and ship orders", "Manage orders from your dashboard and deliver to customers."],
-  ["04", "Get paid", "Receive secure payments directly into your registered bank account."],
-];
-
-const benefits = [
-  ["₹", "Low commission", "Keep more of every sale with transparent, category-based fees."],
-  ["24", "Quick order updates", "Track payments, dispatches, returns, and stock in one dashboard."],
-  ["↗", "Grow beyond local", "Reach students and readers in cities across the country."],
-];
-
 function Supplier() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(event) {
+  const [supplierData, setSupplierData] = useState({
+    firstName: "",
+    lastName: "",
+    username: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    postalCode: "",
+    password: "",
+  });
+
+  const steps = [
+    {
+      number: "01",
+      title: "Register",
+      description: "Create your supplier account with your basic details.",
+    },
+    {
+      number: "02",
+      title: "Get Verified",
+      description: "Our team will review your supplier information.",
+    },
+    {
+      number: "03",
+      title: "Start Selling",
+      description: "Connect with customers and grow your business.",
+    },
+  ];
+
+  const benefits = [
+    {
+      title: "Reach More Customers",
+      description:
+        "Connect with customers looking for books, stationery and educational products.",
+    },
+    {
+      title: "Grow Your Business",
+      description:
+        "Expand your business by reaching a wider customer base.",
+    },
+    {
+      title: "Simple Management",
+      description:
+        "Manage your supplier account and product information in one place.",
+    },
+  ];
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setSupplierData((previousData) => ({
+      ...previousData,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitted(true);
-  }
+
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await axios.post(
+        "http://localhost:8080/api/users/supplier-signup",
+        supplierData
+      );
+
+      console.log("Supplier registered:", response.data);
+
+      setSubmitted(true);
+
+      setSupplierData({
+        firstName: "",
+        lastName: "",
+        username: "",
+        email: "",
+        phone: "",
+        address: "",
+        city: "",
+        postalCode: "",
+        password: "",
+      });
+    } catch (err) {
+      console.error("Supplier registration error:", err);
+
+      setError(
+        err.response?.data?.message ||
+          err.response?.data ||
+          "Registration failed. Please check your details and try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
       <Navbar />
+
       <main className="supplier-page">
+        {/* Hero Section */}
         <section className="supplier-hero">
-          <div className="supplier-hero-inner">
-            <div className="supplier-hero-copy">
-              <span className="supplier-eyebrow">MAMA BOOKS SELLER PARTNER</span>
-              <h1>Grow your book &amp; stationery business online</h1>
-              <p>Join sellers from across India and bring textbooks, novels, exam guides, and everyday stationery to thousands of readers.</p>
-              <a className="supplier-primary-button" href="#supplier-register">Start selling <span aria-hidden="true">→</span></a>
-              <div className="supplier-trust">Free registration · No hidden fees · Seller support</div>
-            </div>
+          <div className="supplier-hero-content">
+            <h1>Become a Mama Books Supplier</h1>
 
-            <div className="supplier-hero-visual" aria-label="Mama Books seller illustration">
-              <div className="seller-card seller-card-main">
-                <div className="seller-card-heading">
-                  <div><span>Today's sales</span><strong>₹18,450</strong></div>
-                  <div className="seller-avatar">MB</div>
-                </div>
-                <div className="sales-chart" aria-hidden="true">
-                  {[36, 52, 43, 68, 58, 82, 96].map((height) => (
-                    <span key={height} style={{ height: `${height}%` }} />
-                  ))}
-                </div>
-                <div className="seller-card-stats">
-                  <div><span>Orders</span><strong>42</strong></div>
-                  <div><span>Products</span><strong>186</strong></div>
-                  <div><span>Rating</span><strong>4.8</strong></div>
-                </div>
-              </div>
-              <div className="seller-float seller-float-orders">
-                <span className="float-icon">✓</span>
-                <div><strong>New order</strong><small>School Combo Set</small></div>
-              </div>
-              <div className="seller-float seller-float-growth"><strong>+28%</strong><small>monthly growth</small></div>
-            </div>
+            <p>
+              Partner with Mama Books and grow your business by connecting
+              with customers looking for books, notebooks and stationery.
+            </p>
+
+            <a href="#supplier-registration" className="supplier-btn">
+              Become a Supplier
+            </a>
           </div>
         </section>
 
-        <section className="supplier-numbers" aria-label="Mama Books seller community">
-          <div><strong>5K+</strong><span>Registered sellers</span></div>
-          <div><strong>50K+</strong><span>Products sold monthly</span></div>
-          <div><strong>25+</strong><span>Cities served</span></div>
-          <div><strong>4.8/5</strong><span>Seller satisfaction</span></div>
-        </section>
+        {/* Benefits Section */}
+        <section className="supplier-benefits">
+          <h2>Why Partner With Mama Books?</h2>
 
-        <section className="supplier-section">
-          <div className="supplier-section-heading">
-            <span className="supplier-section-kicker">START IN MINUTES</span>
-            <h2>How to become a supplier</h2>
-            <p>Simple steps to take your store online and start receiving orders.</p>
-          </div>
-          <div className="supplier-steps">
-            {steps.map(([number, title, text]) => (
-              <article className="supplier-step" key={number}>
-                <span className="supplier-step-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
+          <div className="benefits-container">
+            {benefits.map((benefit, index) => (
+              <div className="benefit-card" key={index}>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.description}</p>
+              </div>
             ))}
           </div>
         </section>
 
-        <section className="supplier-benefits-section">
-          <div className="supplier-benefits-grid">
-            <div className="supplier-benefits-copy">
-              <span className="supplier-section-kicker">WHY SELL WITH US</span>
-              <h2>Built to help local sellers succeed</h2>
-              <p>Access easy tools, dependable payouts, and a growing customer base without complicated setup.</p>
-              <a href="#supplier-register" className="supplier-text-link">Join the seller community <span>→</span></a>
-            </div>
-            <div className="supplier-benefit-list">
-              {benefits.map(([icon, title, text]) => (
-                <article className="supplier-benefit" key={title}>
-                  <div className="supplier-benefit-icon">{icon}</div>
-                  <div><h3>{title}</h3><p>{text}</p></div>
-                </article>
-              ))}
-            </div>
+        {/* Steps Section */}
+        <section className="supplier-steps">
+          <h2>How It Works</h2>
+
+          <div className="steps-container">
+            {steps.map((step) => (
+              <div className="step-card" key={step.number}>
+                <span className="step-number">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        <section className="supplier-register" id="supplier-register">
-          <div className="supplier-register-inner">
-            <div className="supplier-register-copy">
-              <span className="supplier-section-kicker">JOIN MAMA BOOKS</span>
-              <h2>Ready to grow your sales?</h2>
-              <p>Share a few details and our seller team will help you get started.</p>
-              <ul>
-                <li><span>✓</span> Free seller onboarding</li>
-                <li><span>✓</span> Product listing assistance</li>
-                <li><span>✓</span> Dedicated support team</li>
-              </ul>
-            </div>
+        {/* Registration Section */}
+        <section
+          className="supplier-registration"
+          id="supplier-registration"
+        >
+          <div className="registration-content">
+            <h2>Supplier Registration</h2>
 
-            <form className="supplier-form" onSubmit={handleSubmit}>
-              {submitted ? (
-                <div className="supplier-success" role="status">
-                  <div>✓</div>
-                  <h3>Registration received</h3>
-                  <p>Our team will contact you shortly with the next steps.</p>
-                  <button type="button" onClick={() => setSubmitted(false)}>Submit another response</button>
+            <p>
+              Fill in your details to register as a Mama Books supplier.
+            </p>
+
+            {submitted ? (
+              <div className="success-message">
+                <h3>Registration Successful!</h3>
+                <p>
+                  Your supplier account has been created successfully.
+                  Our team will contact you soon.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                >
+                  Register Another Supplier
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <div className="form-row">
+                  <input
+                    type="text"
+                    name="firstName"
+                    placeholder="First Name"
+                    value={supplierData.firstName}
+                    onChange={handleChange}
+                    required
+                  />
+
+                  <input
+                    type="text"
+                    name="lastName"
+                    placeholder="Last Name"
+                    value={supplierData.lastName}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
-              ) : (
-                <>
-                  <h3>Create seller account</h3>
-                  <label>Full name<input type="text" name="name" placeholder="Enter your name" required /></label>
-                  <label>Mobile number<input type="tel" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required /></label>
-                  <label>
-                    Business type
-                    <select name="business" defaultValue="" required>
-                      <option value="" disabled>Select business type</option>
-                      <option>Book publisher or distributor</option>
-                      <option>Stationery wholesaler</option>
-                      <option>Local bookstore</option>
-                      <option>Individual seller</option>
-                    </select>
-                  </label>
-                  <label>City<input type="text" name="city" placeholder="Enter your city" required /></label>
-                  <button className="supplier-form-button" type="submit">Register now</button>
-                  <small>By registering, you agree to our seller terms and policies.</small>
-                </>
-              )}
-            </form>
-          </div>
-        </section>
 
-        <section className="supplier-faq">
-          <div className="supplier-section-heading">
-            <span className="supplier-section-kicker">FREQUENTLY ASKED QUESTIONS</span>
-            <h2>Seller questions, answered</h2>
-          </div>
-          <div className="supplier-faq-list">
-            <details><summary>Who can sell on Mama Books?</summary><p>Bookstores, publishers, distributors, stationery wholesalers, and individual sellers can register.</p></details>
-            <details><summary>Is supplier registration free?</summary><p>Yes. You can create a seller profile and list products without an upfront registration fee.</p></details>
-            <details><summary>What do I need to get started?</summary><p>A valid mobile number, business details, identity and bank information, and clear product photos.</p></details>
-            <details><summary>How do sellers receive payments?</summary><p>Payments are made to the bank account registered with your seller profile after the order cycle is complete.</p></details>
+                <input
+                  type="text"
+                  name="username"
+                  placeholder="Username"
+                  value={supplierData.username}
+                  onChange={handleChange}
+                  required
+                />
+
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Email Address"
+                  value={supplierData.email}
+                  onChange={handleChange}
+                  required
+                />
+
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Mobile Number"
+                  value={supplierData.phone}
+                  onChange={handleChange}
+                  required
+                />
+
+                <input
+                  type="text"
+                  name="address"
+                  placeholder="Business Address"
+                  value={supplierData.address}
+                  onChange={handleChange}
+                  required
+                />
+
+                <div className="form-row">
+                  <input
+                    type="text"
+                    name="city"
+                    placeholder="City"
+                    value={supplierData.city}
+                    onChange={handleChange}
+                    required
+                  />
+
+                  <input
+                    type="text"
+                    name="postalCode"
+                    placeholder="Postal Code"
+                    value={supplierData.postalCode}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Create Password"
+                  value={supplierData.password}
+                  onChange={handleChange}
+                  required
+                  minLength={6}
+                />
+
+                {error && (
+                  <p className="error-message">{String(error)}</p>
+                )}
+
+                <button type="submit" disabled={loading}>
+                  {loading ? "Registering..." : "Register as Supplier"}
+                </button>
+              </form>
+            )}
           </div>
         </section>
       </main>
+
       <Footer />
     </>
   );
